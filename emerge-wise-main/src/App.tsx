@@ -12,6 +12,8 @@ import Resources from "./pages/Resources";
 import AdminDashboard from "./pages/AdminDashboard";
 import NotFound from "./pages/NotFound";
 import Auth from "./pages/Auth";
+import TrainingModules from "./pages/TrainingModules";
+import AccountSettings from "./pages/AccountSettings";
 import ProtectedRoute from "./components/ProtectedRoute";
 
 const queryClient = new QueryClient();
@@ -63,6 +65,20 @@ const App = () => (
             <ProtectedRoute>
               <Layout>
                 <AdminDashboard />
+              </Layout>
+            </ProtectedRoute>
+          } />
+          <Route path="/training" element={
+            <ProtectedRoute>
+              <Layout>
+                <TrainingModules />
+              </Layout>
+            </ProtectedRoute>
+          } />
+          <Route path="/settings" element={
+            <ProtectedRoute>
+              <Layout>
+                <AccountSettings />
               </Layout>
             </ProtectedRoute>
           } />

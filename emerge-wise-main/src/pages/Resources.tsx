@@ -13,13 +13,14 @@ const Resources = () => {
   const [typeFilter, setTypeFilter] = useState("all");
   const { resources, loading, error } = useResources();
 
+  // Indian Emergency Contacts
   const emergencyContacts = [
-    { name: "Emergency Services", number: "911", type: "emergency" },
-    { name: "Fire Department", number: "(555) 123-4567", type: "fire" },
-    { name: "Police Department", number: "(555) 234-5678", type: "police" },
-    { name: "Emergency Management", number: "(555) 345-6789", type: "management" },
-    { name: "Red Cross Local Chapter", number: "(555) 456-7890", type: "relief" },
-    { name: "Poison Control", number: "1-800-222-1222", type: "medical" },
+    { name: "National Emergency Number", number: "112", type: "emergency" },
+    { name: "Fire Department", number: "101", type: "fire" },
+    { name: "Police Department", number: "100", type: "police" },
+    { name: "Ambulance / Medical", number: "102", type: "medical" },
+    { name: "Disaster Management", number: "108", type: "management" },
+    { name: "Women Helpline", number: "1091", type: "help" },
   ];
 
   const getResourceIcon = (type: string) => {
@@ -46,19 +47,18 @@ const Resources = () => {
 
   const getStatusColor = (available: boolean, capacity?: number, currentOccupancy?: number) => {
     if (!available) return "bg-alert-critical text-alert-critical-foreground";
-    
     if (capacity && currentOccupancy) {
       const percentage = (currentOccupancy / capacity) * 100;
       if (percentage >= 90) return "bg-alert-critical text-alert-critical-foreground";
       if (percentage >= 70) return "bg-alert-warning text-alert-warning-foreground";
     }
-    
     return "bg-alert-safe text-alert-safe-foreground";
   };
 
+  // Filtered Resources
   const filteredResources = resources.filter(resource => {
     const matchesSearch = resource.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                         resource.address.toLowerCase().includes(searchTerm.toLowerCase());
+                          resource.address.toLowerCase().includes(searchTerm.toLowerCase());
     const matchesType = typeFilter === "all" || resource.type === typeFilter;
     return matchesSearch && matchesType;
   });
@@ -70,25 +70,8 @@ const Resources = () => {
     hospitals: resources.filter(r => r.type === 'hospital').length,
   };
 
-  if (loading) {
-    return (
-      <div className="space-y-8">
-        <div className="text-center py-12">
-          <div className="text-xl">Loading resources...</div>
-        </div>
-      </div>
-    );
-  }
-
-  if (error) {
-    return (
-      <div className="space-y-8">
-        <div className="text-center py-12">
-          <div className="text-xl text-red-600">Error loading resources: {error}</div>
-        </div>
-      </div>
-    );
-  }
+  if (loading) return <div className="text-center py-12">Loading resources...</div>;
+  if (error) return <div className="text-center py-12 text-red-600">Error: {error}</div>;
 
   return (
     <div className="space-y-8">
@@ -97,20 +80,20 @@ const Resources = () => {
         <div>
           <h1 className="text-3xl font-bold flex items-center gap-2">
             <img src={resourcesIcon} alt="Emergency Resources" className="h-8 w-8 rounded" />
-            Emergency Resources
+            Indian Emergency Resources
           </h1>
           <p className="text-muted-foreground">
-            Find shelters, hospitals, and emergency contacts in your area
+            Find shelters, hospitals, and emergency contacts across India
           </p>
         </div>
       </div>
 
-      {/* Emergency Contacts Banner */}
+      {/* Emergency Contacts */}
       <Card className="bg-alert-critical/10 border-alert-critical/30 dark:bg-alert-critical/20">
         <CardHeader>
           <CardTitle className="text-alert-critical dark:text-alert-critical flex items-center gap-2">
             <Phone className="h-5 w-5" />
-            Emergency Contacts
+            Emergency Contacts (India)
           </CardTitle>
         </CardHeader>
         <CardContent>
@@ -193,24 +176,16 @@ const Resources = () => {
       {/* Resources List */}
       <div className="space-y-4">
         {filteredResources.map((resource, index) => (
-          <Card 
-            key={resource.id} 
-            className="animate-slide-up border-l-4 border-l-primary hover:shadow-lg transition-all duration-200"
-            style={{ animationDelay: `${index * 50}ms` }}
-          >
+          <Card key={resource.id} className="animate-slide-up border-l-4 border-l-primary hover:shadow-lg transition-all duration-200" style={{ animationDelay: `${index * 50}ms` }}>
             <CardContent className="p-6">
               <div className="flex flex-col md:flex-row gap-4">
                 <div className="flex-1 space-y-3">
                   <div className="flex items-start justify-between">
                     <div className="flex items-center gap-3">
-                      <div className="text-primary">
-                        {getResourceIcon(resource.type)}
-                      </div>
+                      <div className="text-primary">{getResourceIcon(resource.type)}</div>
                       <div>
                         <h3 className="text-lg font-semibold">{resource.name}</h3>
-                        <Badge variant="outline" className="mt-1">
-                          {getResourceTypeLabel(resource.type)}
-                        </Badge>
+                        <Badge variant="outline" className="mt-1">{getResourceTypeLabel(resource.type)}</Badge>
                       </div>
                     </div>
                     <Badge className={getStatusColor(resource.available, resource.capacity, resource.current_occupancy)}>
@@ -248,9 +223,7 @@ const Resources = () => {
                                     ? 'bg-alert-warning'
                                     : 'bg-alert-safe'
                               }`}
-                              style={{ 
-                                width: `${((resource.current_occupancy || 0) / resource.capacity) * 100}%` 
-                              }}
+                              style={{ width: `${((resource.current_occupancy || 0) / resource.capacity) * 100}%` }}
                             />
                           </div>
                         </div>
@@ -291,9 +264,7 @@ const Resources = () => {
           <CardContent className="p-12 text-center">
             <Building className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
             <h3 className="text-lg font-semibold mb-2">No resources found</h3>
-            <p className="text-muted-foreground">
-              Try adjusting your search or filter criteria
-            </p>
+            <p className="text-muted-foreground">Try adjusting your search or filter criteria</p>
           </CardContent>
         </Card>
       )}

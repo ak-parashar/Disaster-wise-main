@@ -1,12 +1,12 @@
-import { useState, useEffect } from 'react';
-import { supabase } from '@/integrations/supabase/client';
+import { useState, useEffect } from "react";
+import { supabase } from "@/integrations/supabase/client";
 
 export interface EvacuationRoute {
   id: string;
   name: string;
   from_location: string;
   to_location: string;
-  route_points?: any;
+  route_points?: { coordinates: [number, number][] }; // GeoJSON style
   distance_km: number;
   estimated_time_minutes: number;
   difficulty_level: string;
@@ -27,14 +27,14 @@ export const useEvacuationRoutes = () => {
     try {
       setLoading(true);
       const { data, error } = await supabase
-        .from('evacuation_routes')
-        .select('*')
-        .order('name');
+        .from("evacuation_routes")
+        .select("*")
+        .order("name");
 
       if (error) throw error;
       setRoutes(data || []);
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Failed to fetch evacuation routes');
+      setError(err instanceof Error ? err.message : "Failed to fetch evacuation routes");
     } finally {
       setLoading(false);
     }
@@ -43,19 +43,12 @@ export const useEvacuationRoutes = () => {
   useEffect(() => {
     fetchRoutes();
 
-    // Subscribe to real-time updates
     const channel = supabase
-      .channel('evacuation_routes_changes')
+      .channel("evacuation_routes_changes")
       .on(
-        'postgres_changes',
-        {
-          event: '*',
-          schema: 'public',
-          table: 'evacuation_routes'
-        },
-        () => {
-          fetchRoutes();
-        }
+        "postgres_changes",
+        { event: "*", schema: "public", table: "evacuation_routes" },
+        () => fetchRoutes()
       )
       .subscribe();
 

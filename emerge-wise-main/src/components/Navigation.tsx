@@ -12,7 +12,9 @@ import {
   Settings,
   Menu,
   Bell,
-  LogOut
+  LogOut,
+  GraduationCap,
+  User
 } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
 import { ThemeToggle } from "@/components/ThemeToggle";
@@ -28,6 +30,8 @@ const Navigation = () => {
     { name: "Report Incident", path: "/report", icon: FileText },
     { name: "Evacuation Routes", path: "/evacuation", icon: MapPin },
     { name: "Resources", path: "/resources", icon: Hospital },
+    { name: "Training Modules", path: "/training", icon: GraduationCap },
+    { name: "Account Settings", path: "/settings", icon: User },
     { name: "Admin Dashboard", path: "/admin", icon: Settings },
   ];
 
